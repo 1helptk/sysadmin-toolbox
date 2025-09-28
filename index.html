@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SysAdmin Toolbox</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:960px;margin:32px auto;padding:0 16px;line-height:1.5}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+    .tool{border:1px solid #ddd;padding:16px;margin:16px 0;border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,0.05)}
+    #search{width:100%;padding:10px;margin:20px 0;border:1px solid #ccc;border-radius:8px;font-size:1em}
+    .hidden{display:none}
+  </style>
+  <script>
+    function filterTools(){
+      const input=document.getElementById('search').value.toLowerCase();
+      const tools=document.querySelectorAll('.tool');
+      tools.forEach(tool=>{
+        const title=tool.querySelector('h2').innerText.toLowerCase();
+        tool.classList.toggle('hidden',!title.includes(input));
+      });
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>SysAdmin Toolbox</h1>
+    <small>Оновлено: 2025-09-28</small>
+  </header>
+
+  <input type="text" id="search" onkeyup="filterTools()" placeholder="🔍 Пошук інструменту..." />
+
+  <section class="tool">
+    <h2>AnyDesk</h2>
+    <p>Офіційний сайт: <a href="https://anydesk.com" target="_blank">anydesk.com</a></p>
+    <p>Завантаження: <a href="https://download.anydesk.com/AnyDesk.exe">AnyDesk.exe</a></p>
+    <p>SHA256: <code>abcdef123456...</code></p>
+  </section>
+
+  <section class="tool">
+    <h2>TeamViewer</h2>
+    <p>Офіційний сайт: <a href="https://teamviewer.com" target="_blank">teamviewer.com</a></p>
+    <p>Завантаження: <a href="https://download.teamviewer.com/download/TeamViewer_Setup.exe">TeamViewer_Setup.exe</a></p>
+    <p>SHA256: <code>deadbeef12345...</code></p>
+  </section>
+
+  <section class="tool">
+    <h2>AdwCleaner</h2>
+    <p>Офіційний сайт: <a href="https://www.malwarebytes.com/adwcleaner" target="_blank">Malwarebytes</a></p>
+    <p>Завантаження: <a href="https://downloads.malwarebytes.com/file/adwcleaner">AdwCleaner.exe</a></p>
+    <p>SHA256: <code>7890abc123...</code></p>
+  </section>
+
+  <footer>
+    <hr />
+    <p>Контакт адміністратора: admin@example.com · <a href="files/admin-key.asc">PGP key</a></p>
+  </footer>
+</body>
+</html>
